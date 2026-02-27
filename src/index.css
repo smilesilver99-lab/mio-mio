@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 217 90% 55%;
+    --background-bright: 217 90% 62%;
+    --foreground: 0 0% 100%;
+
+    --card: 217 85% 50%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 217 85% 50%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 217 90% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217 70% 65%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 217 60% 70%;
+    --muted-foreground: 217 20% 90%;
+
+    --accent: 217 80% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 72% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 217 60% 70%;
+    --input: 217 60% 70%;
+    --ring: 0 0% 100%;
+
+    --radius: 1rem;
+
+    --heart-color: 217 80% 70%;
+    --heart-color-light: 217 70% 80%;
+    --glow: 217 90% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Nunito', sans-serif;
+    overflow: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Fredoka One', cursive;
+  }
+}
+
+@keyframes float-heart {
+  0% {
+    transform: translateY(100vh) rotate(0deg) scale(0.5);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-10vh) rotate(360deg) scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-float-heart {
+  animation: float-heart linear infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    text-shadow: 0 0 10px hsl(var(--glow) / 0.5), 0 0 20px hsl(var(--glow) / 0.3);
+  }
+  50% {
+    text-shadow: 0 0 20px hsl(var(--glow) / 0.8), 0 0 40px hsl(var(--glow) / 0.5), 0 0 60px hsl(var(--glow) / 0.3);
+  }
+}
+
+.animate-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0.3;
+  }
+}
+
+.animate-confetti {
+  animation: confetti-fall linear infinite;
+}
